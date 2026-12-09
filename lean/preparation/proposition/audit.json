@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first permitted pair is m = 2 and r = 1. At the other end r = m − 1 remains in scope.",
+      "clause": "parameter-domain",
+      "conclusion": "Each permitted pair fixes N = 3m − 1, the count of minus sites at m and the count of rho sites at r.",
+      "definitions": "The Lean r is the count ρ₊, and the source count κ₋ is fixed at m throughout this residue class.",
+      "dependencies": "The count and length checks are the first three conjuncts of gfrConjecture3bAdmissible at lines 41–43.",
+      "hypotheses": "The source integer bounds force m and r to be positive, so Lean naturals preserve all allowed input pairs.",
+      "nonvacuity": "At the first pair the length is five and the minus, rho and plus counts are respectively two, one and two.",
+      "quantifiers": "For every natural m and r, the implications require 2 ≤ m and 1 ≤ r ≤ m − 1 before any claim about a layout.",
+      "scope_and_credit": "The bounds and fixed counts come from García Fernández, Paletta and Retore, Conjecture 3b on page 26.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rho may occur at site N − 1, and a minus label at N is accepted and counted in the same m entries.",
+      "clause": "admissible-placements",
+      "conclusion": "Since the length is positive, the final label must be one of the two kappa signs. Both signs are permitted.",
+      "definitions": "The enum has three distinct alternatives. For each list the complementary sites carry the plus-type label.",
+      "dependencies": "The count filters are disjoint by the enum constructors. The final-site constraint feeds the boundary branch.",
+      "hypotheses": "The length is 3m − 1, there are exactly m minus labels and r rho labels, and the last site excludes rho.",
+      "nonvacuity": "The prescribed layout provides a concrete candidate with a plus terminal. A minus terminal is compatible with the counts.",
+      "quantifiers": "For any fixed allowed m and r the admissibility test applies to every candidate list theta of site labels.",
+      "scope_and_credit": "Equations (70)–(71), footnote 14 and the first sentence of page 24 specify the authors’ admissible placements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 2 and r = 1 the minus list is (4,1) and the rho list is (3). At r = m − 1 the greatest rho site is N − 2.",
+      "clause": "prescribed-layout",
+      "conclusion": "Read both site lists in decreasing order. The remaining positions, including N, carry the plus label.",
+      "definitions": "Using zero-based i and one-based i + 1, i mod 3 = 0 gives minus sites 1, 4 and later terms through N − 1.",
+      "dependencies": "The explicit natural division and remainder agree with the one-based vector notation after adding one to each Lean index.",
+      "hypotheses": "The rho branch uses i mod 3 = 2 and i divided by three less than r. It therefore gives sites 3 through 3r in steps of three.",
+      "nonvacuity": "The three residue classes separate the stated lists and guarantee that the plus terminal is outside those two lists.",
+      "quantifiers": "For each allowed m and r the term gfrConjecture3bLayout chooses a single prescribed list of length 3m − 1.",
+      "scope_and_credit": "The placement is Eq. (76) on page 26. Figure 16 on page 27 illustrates the three rho lists at m = 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For plus at the terminal the final factor has support {N − 1} in zero-based indices. For minus that support is the first factor.",
+      "clause": "bulk-and-boundary-products",
+      "conclusion": "A rho-labelled bond has two occurrences. The boundary at site N is at the product right for plus and at the product left for minus.",
+      "definitions": "The reversed first list keeps minus and rho, and the ascending second list keeps plus and rho. Site 1 has the intervening right boundary gate.",
+      "dependencies": "Equations (35) and (47) determine the general order. On Eq. (76), grouping as in Eq. (78) changes only orders of disjoint bonds.",
+      "hypotheses": "The bond index runs over 1 ≤ i < N. Regularity removes the scalar identity factors at equal spectral arguments.",
+      "nonvacuity": "Every admissible layout has its two endpoint factors and has at least one bond represented twice because r is positive.",
+      "quantifiers": "For each admissible list the bulk products contain one occurrence for each qualifying bond on each side.",
+      "scope_and_credit": "Lemmas 1 and 2 and their extension in §3.3.1 give these products for t(κ). Lemma 3 gives the distinct product for t(ρ).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With d = 0 a nonempty gate word cannot be assigned a layer. Vacant layers are allowed for positive d.",
+      "clause": "layer-schedules",
+      "conclusion": "An assignment to Fin d expresses that the occurrences fit within d layers. Disjoint supports may share a layer.",
+      "definitions": "A bulk support consists of two adjacent sites, and the two boundary supports are the single indicated endpoints.",
+      "dependencies": "Reverse the finite layer order to translate product order to chronology. This preserves the number of layers and all overlaps.",
+      "hypotheses": "The product list retains separate occurrences even when their support sets coincide. The rightmost factor acts first in time.",
+      "nonvacuity": "The boundary factors ensure a nonempty gate word, and a serial schedule always exists by assigning one factor to each layer.",
+      "quantifiers": "A schedule assigns a layer to every gate occurrence. The strict inequality applies to every pair of ordered occurrences sharing a site.",
+      "scope_and_credit": "The sequential layer convention appears on page 19. The effective boundary gates of §3.3.2 use a separate depth notion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four-layer requirement covers m = 2 and r = 1 and applies equally when the rho count reaches m − 1.",
+      "clause": "attainment",
+      "conclusion": "The middle conjunct asserts the existence of a four-layer schedule. The universal final conjunct ensures that the attainable value is exact.",
+      "definitions": "The witness layout is the explicit Eq. (76) list. A schedule is an assignment of that list’s gate occurrences to four layers.",
+      "dependencies": "The nominal gate word is computed by applying gfrCircuitSupports to gfrConjecture3bLayout, using the plus-terminal product.",
+      "hypotheses": "The conjunction requires the Eq. (76) layout to be admissible for the very same m and r before asserting its schedule.",
+      "nonvacuity": "The candidate is a fixed term with a specified positive length and endpoint label. No choice of unknown geometry is needed to state attainment.",
+      "quantifiers": "The attaining-layout assertion is made separately for every m and r admitted by the parameter bounds.",
+      "scope_and_credit": "Conjecture 3b designates the minimizer. The authors specify depth four on pages 27–28 and illustrate it in Figure 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes lists ending in either kappa sign and includes a rho site adjacent to the terminal when admissible.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The target concludes 4 ≤ d, ruling out schedules with fewer than four layers in every admissible competing configuration.",
+      "definitions": "The gate word is built separately for theta, and gfrRunsIn asks whether it admits a schedule into Fin d.",
+      "dependencies": "The bound combines with the four-layer existence result to give the exact optimum for the fixed counts in the source.",
+      "hypotheses": "The list must satisfy admissibility for the very same counts m and r. The implication additionally assumes a valid schedule.",
+      "nonvacuity": "The designated layout is included among the competitors and the preceding conjunct requires a schedule for that layout.",
+      "quantifiers": "For each fixed m and r the last conjunct quantifies over every list theta and every proposed natural layer count d.",
+      "scope_and_credit": "The minimization direction comes from Conjecture 3b. The numerical optimum comes from the depth-four discussion in §3.3.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7326091ee8cd8cbb0604bd9c5d3ceb9d9c604f9eb3ab0a8987320ee9111e09c3",
+  "repository": "lean4human/L4H-20261209-153651-6F97-garcia-fernandez-depth-conjecture-3b",
+  "reviewer_operation": "site-review-AVcuKN7d-lGAEc6-m2g47pD-h14goPows15HtQ0BCE8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target covers all admissible m and rho counts in Conjecture 3b, the exact Eq. (76) placement, the terminal restriction and both boundary branches. A schedule for that placement in four layers gives the upper bound, and the universally quantified bound for all admissible schedules at the same counts gives the lower bound. The scope is ordinary gate-layer depth for t evaluated at kappa. The paper reports the depth and illustrates the construction, while the frozen theorem requires the complete quantified argument.",
+  "source_digest": "a489dc1ad87f05f6b51e334793afb09401beab93798638ef8d03b8f0fefa63ec",
+  "target_id": "proposition"
+}

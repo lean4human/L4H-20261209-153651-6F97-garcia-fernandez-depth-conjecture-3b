@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m\\ge 2$ and $1\\le \\rho_+\\le m-1$ be integers. Consider the open chain with $N=3m-1$ sites and exactly $\\kappa_-=m$ entries of type $-\\kappa$ and $\\rho_+$ entries of type $\\rho$.",
+      "id": "parameter-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m r : ℕ, 2 ≤ m → 1 ≤ r → r ≤ m - 1 →\n    gfrConjecture3bAdmissible m r (gfrConjecture3bLayout m r) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The inhomogeneities are the three distinct values $+\\kappa,-\\kappa,\\rho$. The positions are numbered $1,\\ldots,N$. Site $N$ carries $+\\kappa$ or $-\\kappa$ as in Eq. (71) and footnote 14, and every position outside the two lists carries $+\\kappa$.",
+      "id": "admissible-placements",
+      "lean_fragment": "def gfrConjecture3bAdmissible (m r : ℕ) (theta : List GFRInhomogeneity) : Prop :=\n  theta.length = 3 * m - 1 ∧\n    (theta.filter fun t => decide (t = .minusKappa)).length = m ∧\n    (theta.filter fun t => decide (t = .rho)).length = r ∧\n    theta.getLast? ≠ some .rho",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\vec n=(N-1,N-4,\\ldots,4,1),\n\\qquad\n\\vec n^\\rho=(3\\rho_+,3\\rho_+-3,\\ldots,6,3).\n$$\nHere $\\vec n$ and $\\vec n^\\rho$ list the sites assigned $-\\kappa$ and $\\rho$, respectively, in decreasing order.",
+      "id": "prescribed-layout",
+      "lean_fragment": "/-- Eq. (76) puts −κ at one-based sites 1, 4, … and ρ at 3, 6, …, 3r. -/\ndef gfrConjecture3bLayout (m r : ℕ) : List GFRInhomogeneity :=\n  (List.range (3 * m - 1)).map fun i =>\n    if i % 3 = 0 then .minusKappa\n    else if i % 3 = 2 ∧ i / 3 < r then .rho\n    else .plusKappa",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the gate geometry of the double-row transfer matrix at $\\kappa$, as given by Eq. (35) for $\\theta_N=+\\kappa$ and Eq. (47) for $\\theta_N=-\\kappa$. In left-to-right product order, first take one gate on each bond $(i,i+1)$ whose $\\theta_i$ is $-\\kappa$ or $\\rho$, in decreasing order of $i$. Next take $K_1^R(\\kappa)$, then one gate on each bond whose $\\theta_i$ is $+\\kappa$ or $\\rho$, in increasing order of $i$. Each list of bonds uses $1\\le i<N$. The boundary gate $\\widetilde K_N^L(\\kappa)$ goes at the right end of the product for $\\theta_N=+\\kappa$ and at the left end for $\\theta_N=-\\kappa$. A $\\rho$ bond contributes a gate to each product.",
+      "id": "bulk-and-boundary-products",
+      "lean_fragment": "def gfrCircuitSupports (theta : List GFRInhomogeneity) : List (Finset ℕ) :=\n  let bonds := List.range (theta.length - 1)\n  let descending :=\n    (bonds.reverse.filter fun i => decide (theta[i]? ≠ some .plusKappa)).map\n      gfrBondSupport\n  let ascending :=\n    (bonds.filter fun i => decide (theta[i]? ≠ some .minusKappa)).map\n      gfrBondSupport\n  let rightBoundary : Finset ℕ := {0}\n  let withRightBoundary := descending ++ [rightBoundary] ++ ascending\n  let leftBoundary : Finset ℕ := {theta.length - 1}\n  if theta.getLast? = some .minusKappa then\n    leftBoundary :: withRightBoundary\n  else\n    withRightBoundary ++ [leftBoundary]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The depth is the least number of sequential layers for these gate occurrences. A bulk gate uses its two indicated sites and each boundary gate uses its indicated endpoint. Gates sharing a site must retain their time order. The rightmost factor acts first. The Lean target uses product order, which gives the same depth by reversing the layer numbers.",
+      "id": "layer-schedules",
+      "lean_fragment": "/-- A layer schedule preserves the order of all gate occurrences sharing a site.\nReversing all layer numbers turns product order into chronological order. -/\ndef gfrRunsIn (gates : List (Finset ℕ)) (d : ℕ) : Prop :=\n  ∃ layer : Fin gates.length → Fin d,\n    ∀ i j : Fin gates.length, i < j →\n      (∃ site : ℕ, site ∈ gates.get i ∧ site ∈ gates.get j) →\n      layer i < layer j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The claimed placement must admit a four-layer schedule, and every admissible placement with the same counts must require at least four layers.",
+      "id": "attainment",
+      "lean_fragment": "  ∀ m r : ℕ, 2 ≤ m → 1 ≤ r → r ≤ m - 1 →\n    gfrConjecture3bAdmissible m r (gfrConjecture3bLayout m r) ∧\n    gfrRunsIn (gfrCircuitSupports (gfrConjecture3bLayout m r)) 4 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every admissible placement with the same counts must require at least four layers.",
+      "id": "universal-lower-bound",
+      "lean_fragment": "    ∀ (theta : List GFRInhomogeneity) (d : ℕ),\n      gfrConjecture3bAdmissible m r theta →\n      gfrRunsIn (gfrCircuitSupports theta) d → 4 ≤ d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-76998570578f45e93a62b0cba7bcbfe7fda6374e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies the exact count domain, equation (76) layout, four-layer attainment and a lower bound for every admissible schedule. These are the obligations of the formalization.",
+      "credit": "Miguel García Fernández, Chiara Paletta and Ana L. Retore state Conjecture 3b in arXiv:2607.02093v1. Their Lemmas 1 and 2 give the gate products, and Figure 16 illustrates the three placements at $m=4$.",
+      "motivation": "At fixed counts, changing site positions changes the gate word and the number of sequential layers. The conjecture identifies an explicit optimum for every admissible count of $\\rho$ sites in the length class $3m-1$.",
+      "statement": "Let $m\\ge 2$ and $1\\le \\rho_+\\le m-1$ be integers. Consider the open chain with $N=3m-1$ sites and exactly $\\kappa_-=m$ entries of type $-\\kappa$ and $\\rho_+$ entries of type $\\rho$. Is the minimum gate-layer depth of $M=t(\\kappa)$ over the admissible placements equal to $4$, attained by the placement in Eq. (76)?\n$$\n\\vec n=(N-1,N-4,\\ldots,4,1),\n\\qquad\n\\vec n^\\rho=(3\\rho_+,3\\rho_+-3,\\ldots,6,3).\n$$\nHere $\\vec n$ and $\\vec n^\\rho$ list the sites assigned $-\\kappa$ and $\\rho$, respectively, in decreasing order. The claimed placement must admit a four-layer schedule, and every admissible placement with the same counts must require at least four layers.",
+      "title": "García Fernández–Paletta–Retore Conjecture 3b on open-boundary circuit depth with three types of inhomogeneity"
+    },
+    "zh": {
+      "contribution": "Lean 命题固定计数范围、式 (76) 的布局、四层可达条件，以及对全部合法调度的四层下界。这些共同构成要验证的命题。",
+      "credit": "Miguel García Fernández、Chiara Paletta 与 Ana L. Retore 在 arXiv:2607.02093v1 提出猜想 3b。引理 1、2 给出门乘积，图 16 展示 $m=4$ 时的三种配置。",
+      "motivation": "固定各类非均匀参数的个数时，站点位置会影响门序和所需顺序层数。猜想为链长 $3m-1$ 下每个允许的 $\\rho$ 型站点计数指明达到最优深度的具体配置。",
+      "statement": "设整数 $m\\ge 2$、$1\\le \\rho_+\\le m-1$。考虑有 $N=3m-1$ 个站点的开链，其中恰有 $\\kappa_-=m$ 个 $-\\kappa$ 和 $\\rho_+$ 个 $\\rho$。在所有允许的配置中，$M=t(\\kappa)$ 的最小门层深度是否为 $4$，并由式 (76) 的下列配置达到？\n$$\n\\vec n=(N-1,N-4,\\ldots,4,1),\n\\qquad\n\\vec n^\\rho=(3\\rho_+,3\\rho_+-3,\\ldots,6,3).\n$$\n其中 $\\vec n$ 和 $\\vec n^\\rho$ 分别按降序列出取 $-\\kappa$ 和 $\\rho$ 的站点。猜想要求此配置可排入四层，且相同计数下的任一允许配置都至少需要四层。",
+      "title": "García Fernández、Paletta 与 Retore 关于三类非均匀参数开边界电路深度的猜想 3b"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153651-6F97-garcia-fernandez-depth-conjecture-3b",
+  "review_scope": {
+    "boundary_cases": "The smallest setting is m = 2 and r = 1. The greatest permitted rho position in the displayed family is N minus two, and arbitrary admissible layouts may end in either kappa sign.",
+    "correspondence": {
+      "conclusion": "Equation (76) is admissible and admits a schedule in four layers, and every admissible schedule at those same counts uses at least four layers.",
+      "correspondence": "Site i in the one-based source corresponds to index i minus one in Lean. Product order and chronological order are exchanged by layer reversal.",
+      "definitions": "Equations (35), (47), (70) and (71) specify the nominal gate supports, terminal branch and permitted placement counts.",
+      "hypotheses": "For each m at least two, the rho count lies from one through m minus one, with exactly m minus sites and the last site carrying a kappa sign.",
+      "reviewer": "site-review-AVcuKN7d-lGAEc6-m2g47pD-h14goPows15HtQ0BCE8",
+      "scope": "This is the ordinary depth of the gate factors in M evaluated at kappa in the chain-length class 3m minus one. Equation (76) supplies a minimizer.",
+      "source_statement": "Section 3.3.1, page 26, Conjecture 3b designates the Eq. (76) minimizing configuration. Pages 23 and 27–28 specify depth four."
+    },
+    "dependencies": "The Lean target imports Mathlib and defines its support and schedule relations locally. The paper dependencies are the regular gate products and the §3.3.1 extension.",
+    "domains": "The parameters and layer counts are naturals, and the placements are length-constrained lists over three distinct site labels.",
+    "nonvacuity": "The explicit layout has the stipulated length and counts, and the two endpoint gates make each admissible word nonempty. Every word permits a serial schedule.",
+    "preparer": "site-publication-76998570578f45e93a62b0cba7bcbfe7fda6374e",
+    "reviewer": "site-review-AVcuKN7d-lGAEc6-m2g47pD-h14goPows15HtQ0BCE8",
+    "source_sha256": "a489dc1ad87f05f6b51e334793afb09401beab93798638ef8d03b8f0fefa63ec",
+    "target_digest": "174374c9cd624ace288f75bc058f8589dda9fa589c203bbaf56a8cef7ed386ba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Miguel García Fernández",
+      "Chiara Paletta",
+      "Ana L. Retore"
+    ],
+    "locator": "arXiv:2607.02093v1, §3.3.1, p. 26, Conjecture 3b and Eq. (76). The depth-four value is stated for this case on pp. 27–28, and Figure 16 illustrates m = 4.",
+    "path": "README.md",
+    "prior_credit": "García Fernández, Paletta and Retore give the gate products in Lemmas 1 and 2, extend them to three types of inhomogeneity under the terminal-site restriction, and give the product for the conjectured placements in Eq. (78). Figure 16 illustrates the three placements at m = 4, and the discussion on pp. 27–28 states the depth-four value.",
+    "revision": "76998570578f45e93a62b0cba7bcbfe7fda6374e",
+    "sha256": "a489dc1ad87f05f6b51e334793afb09401beab93798638ef8d03b8f0fefa63ec"
+  },
+  "source_digest": "a489dc1ad87f05f6b51e334793afb09401beab93798638ef8d03b8f0fefa63ec",
+  "sources": {
+    "README.md": {
+      "sha256": "a489dc1ad87f05f6b51e334793afb09401beab93798638ef8d03b8f0fefa63ec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The three distinct site inhomogeneities in §3.3.1. -/\ninductive GFRInhomogeneity\n  | plusKappa\n  | minusKappa\n  | rho\n  deriving DecidableEq\n\n/-- The nominal support of a bulk gate on bond `i` in zero-based indexing. -/\ndef gfrBondSupport (i : ℕ) : Finset ℕ := {i, i + 1}\n\n/-- Gate occurrences in product order for Eqs. (35) and (47), with scalar\nidentity factors removed. Admissible layouts have a terminal sign ±κ. -/\ndef gfrCircuitSupports (theta : List GFRInhomogeneity) : List (Finset ℕ) :=\n  let bonds := List.range (theta.length - 1)\n  let descending :=\n    (bonds.reverse.filter fun i => decide (theta[i]? ≠ some .plusKappa)).map\n      gfrBondSupport\n  let ascending :=\n    (bonds.filter fun i => decide (theta[i]? ≠ some .minusKappa)).map\n      gfrBondSupport\n  let rightBoundary : Finset ℕ := {0}\n  let withRightBoundary := descending ++ [rightBoundary] ++ ascending\n  let leftBoundary : Finset ℕ := {theta.length - 1}\n  if theta.getLast? = some .minusKappa then\n    leftBoundary :: withRightBoundary\n  else\n    withRightBoundary ++ [leftBoundary]\n\n/-- A layer schedule preserves the order of all gate occurrences sharing a site.\nReversing all layer numbers turns product order into chronological order. -/\ndef gfrRunsIn (gates : List (Finset ℕ)) (d : ℕ) : Prop :=\n  ∃ layer : Fin gates.length → Fin d,\n    ∀ i j : Fin gates.length, i < j →\n      (∃ site : ℕ, site ∈ gates.get i ∧ site ∈ gates.get j) →\n      layer i < layer j\n\n/-- The admissible placements for fixed counts in Conjecture 3b. -/\ndef gfrConjecture3bAdmissible (m r : ℕ) (theta : List GFRInhomogeneity) : Prop :=\n  theta.length = 3 * m - 1 ∧\n    (theta.filter fun t => decide (t = .minusKappa)).length = m ∧\n    (theta.filter fun t => decide (t = .rho)).length = r ∧\n    theta.getLast? ≠ some .rho\n\n/-- Eq. (76) puts −κ at one-based sites 1, 4, … and ρ at 3, 6, …, 3r. -/\ndef gfrConjecture3bLayout (m r : ℕ) : List GFRInhomogeneity :=\n  (List.range (3 * m - 1)).map fun i =>\n    if i % 3 = 0 then .minusKappa\n    else if i % 3 = 2 ∧ i / 3 < r then .rho\n    else .plusKappa\n\n/-- Conjecture 3b with the value, attaining configuration and lower bound. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m r : ℕ, 2 ≤ m → 1 ≤ r → r ≤ m - 1 →\n    gfrConjecture3bAdmissible m r (gfrConjecture3bLayout m r) ∧\n    gfrRunsIn (gfrCircuitSupports (gfrConjecture3bLayout m r)) 4 ∧\n    ∀ (theta : List GFRInhomogeneity) (d : ℕ),\n      gfrConjecture3bAdmissible m r theta →\n      gfrRunsIn (gfrCircuitSupports theta) d → 4 ≤ d\n",
+    "state": "preparing",
+    "target_digest": "174374c9cd624ace288f75bc058f8589dda9fa589c203bbaf56a8cef7ed386ba"
+  },
+  "target_id": "proposition"
+}
