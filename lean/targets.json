@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153651-6F97-garcia-fernandez-depth-conjecture-3b",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m\\ge 2$ and $1\\le \\rho_+\\le m-1$ be integers. Consider the open chain with $N=3m-1$ sites and exactly $\\kappa_-=m$ entries of type $-\\kappa$ and $\\rho_+$ entries of type $\\rho$. Is the minimum gate-layer depth of $M=t(\\kappa)$ over the admissible placements equal to $4$, attained by the placement in Eq. (76)?\n$$\n\\vec n=(N-1,N-4,\\ldots,4,1),\n\\qquad\n\\vec n^\\rho=(3\\rho_+,3\\rho_+-3,\\ldots,6,3).\n$$\nHere $\\vec n$ and $\\vec n^\\rho$ list the sites assigned $-\\kappa$ and $\\rho$, respectively, in decreasing order. The claimed placement must admit a four-layer schedule, and every admissible placement with the same counts must require at least four layers.",
+          "title": "García Fernández–Paletta–Retore Conjecture 3b on open-boundary circuit depth with three types of inhomogeneity",
+          "value": "The conjecture gives an explicit four-layer geometry for each choice of $\\rho_+$ at length $3m-1$ and sets the optimal depth at those fixed inhomogeneity counts."
+        },
+        "zh": {
+          "statement": "设整数 $m\\ge 2$、$1\\le \\rho_+\\le m-1$。考虑有 $N=3m-1$ 个站点的开链，其中恰有 $\\kappa_-=m$ 个 $-\\kappa$ 和 $\\rho_+$ 个 $\\rho$。在所有允许的配置中，$M=t(\\kappa)$ 的最小门层深度是否为 $4$，并由式 (76) 的下列配置达到？\n$$\n\\vec n=(N-1,N-4,\\ldots,4,1),\n\\qquad\n\\vec n^\\rho=(3\\rho_+,3\\rho_+-3,\\ldots,6,3).\n$$\n其中 $\\vec n$ 和 $\\vec n^\\rho$ 分别按降序列出取 $-\\kappa$ 和 $\\rho$ 的站点。猜想要求此配置可排入四层，且相同计数下的任一允许配置都至少需要四层。",
+          "title": "García Fernández、Paletta 与 Retore 关于三类非均匀参数开边界电路深度的猜想 3b",
+          "value": "该猜想为链长 $3m-1$ 时每个允许的 $\\rho_+$ 给出一个具体的四层几何，并确定这些非均匀参数计数下的最优深度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Miguel García Fernández",
+          "Chiara Paletta",
+          "Ana L. Retore"
+        ],
+        "locator": "arXiv:2607.02093v1, §3.3.1, p. 26, Conjecture 3b and Eq. (76). The depth-four value is stated for this case on pp. 27–28, and Figure 16 illustrates m = 4.",
+        "path": "README.md",
+        "prior_credit": "García Fernández, Paletta and Retore give the gate products in Lemmas 1 and 2, extend them to three types of inhomogeneity under the terminal-site restriction, and give the product for the conjectured placements in Eq. (78). Figure 16 illustrates the three placements at m = 4, and the discussion on pp. 27–28 states the depth-four value.",
+        "revision": "76998570578f45e93a62b0cba7bcbfe7fda6374e",
+        "sha256": "a489dc1ad87f05f6b51e334793afb09401beab93798638ef8d03b8f0fefa63ec"
+      },
+      "state": "preparing",
+      "target_digest": "174374c9cd624ace288f75bc058f8589dda9fa589c203bbaf56a8cef7ed386ba"
+    }
+  }
 }
