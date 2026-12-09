@@ -24,6 +24,30 @@
           "value": "该猜想为链长 $3m-1$ 时每个允许的 $\\rho_+$ 给出一个具体的四层几何，并确定这些非均匀参数计数下的最优深度。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest setting is m = 2 and r = 1. The greatest permitted rho position in the displayed family is N minus two, and arbitrary admissible layouts may end in either kappa sign.",
+        "correspondence": {
+          "conclusion": "Equation (76) is admissible and admits a schedule in four layers, and every admissible schedule at those same counts uses at least four layers.",
+          "correspondence": "Site i in the one-based source corresponds to index i minus one in Lean. Product order and chronological order are exchanged by layer reversal.",
+          "definitions": "Equations (35), (47), (70) and (71) specify the nominal gate supports, terminal branch and permitted placement counts.",
+          "hypotheses": "For each m at least two, the rho count lies from one through m minus one, with exactly m minus sites and the last site carrying a kappa sign.",
+          "reviewer": "site-review-AVcuKN7d-lGAEc6-m2g47pD-h14goPows15HtQ0BCE8",
+          "scope": "This is the ordinary depth of the gate factors in M evaluated at kappa in the chain-length class 3m minus one. Equation (76) supplies a minimizer.",
+          "source_statement": "Section 3.3.1, page 26, Conjecture 3b designates the Eq. (76) minimizing configuration. Pages 23 and 27–28 specify depth four."
+        },
+        "dependencies": "The Lean target imports Mathlib and defines its support and schedule relations locally. The paper dependencies are the regular gate products and the §3.3.1 extension.",
+        "domains": "The parameters and layer counts are naturals, and the placements are length-constrained lists over three distinct site labels.",
+        "evidence": {
+          "audit_sha256": "7cb68958b26c0cce139c1f1bcc142225305cc5fb1f733dd4333aad7e47db3feb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7326091ee8cd8cbb0604bd9c5d3ceb9d9c604f9eb3ab0a8987320ee9111e09c3"
+        },
+        "nonvacuity": "The explicit layout has the stipulated length and counts, and the two endpoint gates make each admissible word nonempty. Every word permits a serial schedule.",
+        "preparer": "site-publication-76998570578f45e93a62b0cba7bcbfe7fda6374e",
+        "reviewer": "site-review-AVcuKN7d-lGAEc6-m2g47pD-h14goPows15HtQ0BCE8",
+        "source_sha256": "a489dc1ad87f05f6b51e334793afb09401beab93798638ef8d03b8f0fefa63ec",
+        "target_digest": "174374c9cd624ace288f75bc058f8589dda9fa589c203bbaf56a8cef7ed386ba"
+      },
       "source": {
         "authors": [
           "Miguel García Fernández",
@@ -36,7 +60,7 @@
         "revision": "76998570578f45e93a62b0cba7bcbfe7fda6374e",
         "sha256": "a489dc1ad87f05f6b51e334793afb09401beab93798638ef8d03b8f0fefa63ec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "174374c9cd624ace288f75bc058f8589dda9fa589c203bbaf56a8cef7ed386ba"
     }
   }
